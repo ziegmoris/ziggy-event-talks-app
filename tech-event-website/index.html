@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Event Schedule</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --background-color: #f8f9fa;
+            --card-background: #ffffff;
+            --border-color: #dee2e6;
+            --text-color: #212529;
+            --header-background: #343a40;
+            --header-text-color: #ffffff;
+            --search-border-color: #ced4da;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: var(--header-background);
+            color: var(--header-text-color);
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            letter-spacing: 1px;
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-section label {
+            font-weight: bold;
+            margin-right: 5px;
+            font-size: 1.1em;
+        }
+
+        .search-section input[type="text"] {
+            padding: 10px 15px;
+            border: 1px solid var(--search-border-color);
+            border-radius: 5px;
+            font-size: 1em;
+            flex-grow: 1;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .schedule-item {
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+
+        .schedule-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .schedule-item .time {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .schedule-item .title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+        
+        .schedule-item.break .title {
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        .schedule-item .speakers,
+        .schedule-item .categories,
+        .schedule-item .description {
+            font-size: 0.95em;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+
+        .schedule-item .speakers strong,
+        .schedule-item .categories strong {
+            color: var(--text-color);
+        }
+
+        .schedule-item .description {
+            color: var(--text-color);
+            font-size: 0.9em;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+            margin-top: 15px;
+        }
+        
+        .schedule-item.break .description {
+            border-left-color: var(--secondary-color);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 0;
+            color: var(--secondary-color);
+            font-size: 1.2em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: var(--secondary-color);
+            color: #fff;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px auto;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+            .search-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-section input[type="text"] {
+                max-width: 100%;
+            }
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Event 2026: Innovations & Insights</h1>
+    </header>
+
+    <div class="container">
+        <div class="search-section">
+            <label for="search-input">Filter by Category:</label>
+            <input type="text" id="search-input" placeholder="e.g., AI, Cloud, WebDev">
+        </div>
+
+        <div id="schedule" class="schedule-grid">
+            <!-- Schedule items will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Tech Event Organizers. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Event Data ---
+            const eventData = [
+                {
+                    id: 1,
+                    title: "Introduction to Modern Web Development",
+                    speakers: ["Alice Johnson"],
+                    categories: ["WebDev", "Frontend"],
+                    duration: "1 hour",
+                    description: "Explore the latest trends and tools in modern web development, focusing on building responsive and performant user interfaces."
+                },
+                {
+                    id: 2,
+                    title: "The Power of Serverless Architectures",
+                    speakers: ["Bob Williams", "Charlie Brown"],
+                    categories: ["Cloud", "DevOps", "Backend"],
+                    duration: "1 hour",
+                    description: "Understand how serverless computing can simplify your backend infrastructure, reduce costs, and scale automatically."
+                },
+                {
+                    id: 3,
+                    title: "AI and Machine Learning for Everyone",
+                    speakers: ["Diana Davis"],
+                    categories: ["AI", "ML", "DataScience"],
+                    duration: "1 hour",
+                    description: "A beginner-friendly introduction to Artificial Intelligence and Machine Learning concepts, with practical examples."
+                },
+                {
+                    id: 4,
+                    title: "Secure Coding Practices in the Cloud",
+                    speakers: ["Eve Miller"],
+                    categories: ["Security", "Cloud", "DevOps"],
+                    duration: "1 hour",
+                    description: "Learn essential security principles and best practices for developing and deploying applications in cloud environments."
+                },
+                {
+                    id: 5,
+                    title: "Advanced JavaScript Techniques",
+                    speakers: ["Frank Wilson"],
+                    categories: ["WebDev", "JavaScript"],
+                    duration: "1 hour",
+                    description: "Dive deep into advanced JavaScript features, asynchronous programming, and modern ES6+ syntax."
+                },
+                {
+                    id: 6,
+                    title: "Building Scalable Data Pipelines",
+                    speakers: ["Grace Lee", "Heidi Clark"],
+                    categories: ["DataScience", "BigData", "DevOps"],
+                    duration: "1 hour",
+                    description: "Discover strategies and tools for designing robust and scalable data pipelines for large datasets."
+                }
+            ];
+
+            // --- Schedule Timings ---
+            // Start time: 10:00 AM
+            // Talk duration: 1 hour
+            // Transition: 10 minutes
+            // Lunch: 1 hour
+
+            const scheduleData = [
+                { type: 'talk', id: 1, time: "10:00 AM - 11:00 AM", itemRef: eventData.find(t => t.id === 1) },
+                { type: 'break', time: "11:00 AM - 11:10 AM", itemRef: { title: "Transition", description: "Short break between sessions." } },
+                { type: 'talk', id: 2, time: "11:10 AM - 12:10 PM", itemRef: eventData.find(t => t.id === 2) },
+                { type: 'break', time: "12:10 PM - 12:20 PM", itemRef: { title: "Transition", description: "Short break between sessions." } },
+                { type: 'talk', id: 3, time: "12:20 PM - 1:20 PM", itemRef: eventData.find(t => t.id === 3) },
+                { type: 'lunch', time: "1:20 PM - 2:20 PM", itemRef: { title: "Lunch Break", description: "Enjoy your lunch!" } },
+                { type: 'talk', id: 4, time: "2:20 PM - 3:20 PM", itemRef: eventData.find(t => t.id === 4) },
+                { type: 'break', time: "3:20 PM - 3:30 PM", itemRef: { title: "Transition", description: "Short break between sessions." } },
+                { type: 'talk', id: 5, time: "3:30 PM - 4:30 PM", itemRef: eventData.find(t => t.id === 5) },
+                { type: 'break', time: "4:30 PM - 4:40 PM", itemRef: { title: "Transition", description: "Short break between sessions." } },
+                { type: 'talk', id: 6, time: "4:40 PM - 5:40 PM", itemRef: eventData.find(t => t.id === 6) }
+            ];
+
+            const scheduleContainer = document.getElementById('schedule');
+            const searchInput = document.getElementById('search-input');
+
+            // Function to render the schedule
+            function renderSchedule(scheduleItems) {
+                scheduleContainer.innerHTML = ''; // Clear previous content
+                if (scheduleItems.length === 0) {
+                    scheduleContainer.innerHTML = '<div class="no-results">No talks found matching your search criteria.</div>';
+                    return;
+                }
+
+                scheduleItems.forEach(scheduleEntry => {
+                    const { type, time, itemRef } = scheduleEntry;
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('schedule-item');
+                    if (type !== 'talk') {
+                        itemElement.classList.add(type); // Add 'break' or 'lunch' class
+                    }
+
+                    itemElement.innerHTML = `
+                        <span class="time">${time}</span>
+                        <h3 class="title">${itemRef.title}</h3>
+                        ${itemRef.speakers ? `<p class="speakers"><strong>Speakers:</strong> ${itemRef.speakers.join(', ')}</p>` : ''}
+                        ${itemRef.categories ? `<p class="categories"><strong>Categories:</strong> ${itemRef.categories.join(', ')}</p>` : ''}
+                        ${itemRef.description ? `<p class="description">${itemRef.description}</p>` : ''}
+                    `;
+                    scheduleContainer.appendChild(itemElement);
+                });
+            }
+
+            // Function to filter talks by category
+            function filterTalks(searchTerm) {
+                if (!searchTerm) {
+                    return scheduleData; // Return all if search is empty
+                }
+                const lowerCaseSearchTerm = searchTerm.toLowerCase().trim();
+                return scheduleData.filter(entry => {
+                    if (entry.type !== 'talk') {
+                        return true; // Always show breaks
+                    }
+                    const talk = entry.itemRef;
+                    return talk.categories.some(category => 
+                        category.toLowerCase().includes(lowerCaseSearchTerm)
+                    );
+                });
+            }
+
+            // Event listener for search input
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value;
+                const filteredSchedule = filterTalks(searchTerm);
+                renderSchedule(filteredSchedule);
+            });
+
+            // Initial render of the full schedule
+            renderSchedule(scheduleData);
+        });
+    </script>
+</body>
+</html>
+            
