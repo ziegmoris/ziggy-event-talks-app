@@ -1,0 +1,1 @@
+This repository contains the code for the Ziggy Event Talks App.
